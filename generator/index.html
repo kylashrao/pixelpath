@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code Generator — Free, Instant, No Signup | PixelPath</title>
+<meta name="description" content="Create QR codes for URLs, WiFi, contact cards, email, phone numbers, or plain text. Free, instant, entirely in your browser. No signup, no watermark, no expiry.">
+<link rel="canonical" href="https://pixelpath.app/generator/">
+<meta property="og:title" content="QR Code Generator — PixelPath">
+<meta property="og:description" content="Create static QR codes that never expire, entirely in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2212%22 y=%2212%22 width=%2228%22 height=%2228%22 fill=%22%23FF6B5C%22/><rect x=%2260%22 y=%2212%22 width=%2228%22 height=%2228%22 fill=%22%232DD4BF%22/><rect x=%2212%22 y=%2260%22 width=%2228%22 height=%2228%22 fill=%22%232DD4BF%22/><rect x=%2260%22 y=%2260%22 width=%2228%22 height=%2228%22 fill=%22%23FF6B5C%22/></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pixelpath.app/"},
+    {"@type": "ListItem", "position": 2, "name": "Generator", "item": "https://pixelpath.app/generator/"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Will this QR code ever expire?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This is a static QR code, meaning your data is encoded directly into the pattern itself. It will keep working indefinitely, with no dependency on this website staying online." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change where the QR code points after printing it?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No, not with a static code. If you need to change the destination later, you would need to generate and print a new code. This tradeoff is what allows static codes to be free and permanent." }
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #121417; --bg-elev: #191C20; --bg-elev-2: #21252A;
+    --accent: #FF6B5C; --accent-dim: #D9564A; --teal: #2DD4BF;
+    --text: #EDEFF1; --text-dim: #8D949C; --border: #2C3137; --danger: #F87171;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+  header { border-bottom: 1px solid var(--border); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: rgba(18,20,23,0.92); backdrop-filter: blur(8px); z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; }
+  .logo-mark { width: 24px; height: 24px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; flex-shrink: 0; }
+  .logo-mark span { border-radius: 2px; }
+  .logo-mark span:nth-child(1), .logo-mark span:nth-child(4) { background: var(--accent); }
+  .logo-mark span:nth-child(2), .logo-mark span:nth-child(3) { background: var(--teal); }
+  nav { display: flex; gap: 26px; }
+  nav a { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+  nav a.active, nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 760px) { nav { display: none; } }
+
+  .breadcrumb { max-width: 1080px; margin: 20px auto 0; padding: 0 24px; font-size: 13px; color: var(--text-dim); }
+  .breadcrumb a { color: var(--text-dim); }
+  .breadcrumb a:hover { color: var(--accent); }
+
+  .page-head { max-width: 1080px; margin: 0 auto; padding: 24px 24px 8px; text-align: center; }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 4.2vw, 36px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .page-sub { color: var(--text-dim); font-size: 15px; max-width: 560px; margin: 0 auto; }
+
+  .tool-shell { max-width: 1080px; margin: 28px auto; padding: 0 24px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .tool-shell { grid-template-columns: 1fr; } }
+
+  .input-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 18px; padding: 28px; }
+
+  .type-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 22px; }
+  @media (max-width: 500px) { .type-tabs { grid-template-columns: repeat(2, 1fr); } }
+  .type-tab {
+    background: var(--bg-elev-2); border: 1px solid var(--border); color: var(--text-dim); padding: 10px 8px;
+    border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .type-tab .ic { font-size: 16px; }
+  .type-tab.active { border-color: var(--accent); color: var(--accent); background: rgba(255,107,92,0.08); }
+
+  .field-group { margin-bottom: 16px; }
+  .field-group label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 8px; font-weight: 600; }
+  .field-group input, .field-group select, .field-group textarea {
+    width: 100%; background: var(--bg-elev-2); border: 1px solid var(--border); color: var(--text);
+    padding: 12px 14px; border-radius: 10px; font-size: 14px; font-family: inherit;
+  }
+  .field-group textarea { resize: vertical; min-height: 80px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+  .field-hint { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .checkbox-row input { width: auto; }
+  .checkbox-row label { margin: 0; text-transform: none; font-size: 13px; font-weight: 500; color: var(--text); }
+
+  .style-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .style-section h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin-bottom: 14px; }
+  .color-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .color-field { display: flex; align-items: center; gap: 10px; background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+  .color-field input[type="color"] { width: 32px; height: 32px; border: none; border-radius: 6px; padding: 0; background: none; cursor: pointer; }
+  .color-field label { font-size: 12px; color: var(--text-dim); }
+  .ec-row { display: flex; gap: 8px; }
+  .ec-tab { flex: 1; background: var(--bg-elev-2); border: 1px solid var(--border); color: var(--text-dim); padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
+  .ec-tab.active { border-color: var(--accent); color: var(--accent); }
+
+  .preview-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 18px; padding: 28px; position: sticky; top: 90px; }
+  .preview-canvas-wrap { background: #ffffff; border-radius: 14px; padding: 20px; display: flex; align-items: center; justify-content: center; min-height: 240px; }
+  #qrCanvas { max-width: 100%; height: auto; }
+  .preview-empty { color: #888; font-size: 13px; text-align: center; }
+
+  .download-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .dl-btn { background: var(--accent); color: #1A1110; border: none; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; }
+  .dl-btn:hover { background: #FF8678; }
+  .dl-btn.secondary { background: var(--bg-elev-2); color: var(--text); border: 1px solid var(--border); }
+  .dl-btn.secondary:hover { border-color: var(--text-dim); }
+  .dl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .size-row { margin-top: 14px; }
+  .size-row label { display: block; font-size: 12px; color: var(--text-dim); margin-bottom: 6px; }
+  .size-row select { width: 100%; background: var(--bg-elev-2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+
+  .error-panel { display: none; margin-top: 16px; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.3); border-radius: 10px; padding: 14px; font-size: 13px; color: #FCA5A5; }
+
+  .ad-slot { max-width: 1080px; margin: 0 auto 40px; padding: 0 24px; }
+  .ad-slot-inner { border: 1px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; color: var(--text-dim); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .info-section { max-width: 760px; margin: 0 auto 56px; padding: 0 24px; color: var(--text-dim); font-size: 15px; }
+  .info-section h2 { font-family: 'Space Grotesk', sans-serif; color: var(--text); font-size: 19px; margin-bottom: 12px; margin-top: 30px; }
+  .info-section h2:first-child { margin-top: 0; }
+  .info-section p { margin-bottom: 14px; }
+  .faq-item { margin-bottom: 16px; }
+  .faq-item .q { color: var(--text); font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+
+  footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; color: var(--text-dim); font-size: 13px; }
+  footer a { color: var(--text-dim); margin: 0 10px; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>PixelPath</span></div>
+  <nav>
+    <a href="/generator/" class="active">Generator</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<div class="breadcrumb"><a href="/">Home</a> / Generator</div>
+
+<div class="page-head">
+  <h1>QR Code Generator</h1>
+  <p class="page-sub">Choose a type, fill in your details, and download. Generated entirely in your browser.</p>
+</div>
+
+<div class="tool-shell">
+  <div class="input-card">
+
+    <div class="type-tabs" id="typeTabs">
+      <div class="type-tab active" data-type="url"><span class="ic">🔗</span>URL</div>
+      <div class="type-tab" data-type="text"><span class="ic">💬</span>Text</div>
+      <div class="type-tab" data-type="wifi"><span class="ic">📶</span>WiFi</div>
+      <div class="type-tab" data-type="vcard"><span class="ic">👤</span>Contact</div>
+      <div class="type-tab" data-type="email"><span class="ic">✉️</span>Email</div>
+      <div class="type-tab" data-type="phone"><span class="ic">📱</span>Phone</div>
+    </div>
+
+    <div id="fieldsUrl" class="type-fields">
+      <div class="field-group">
+        <label for="urlInput">Website URL</label>
+        <input type="text" id="urlInput" placeholder="example.com or https://example.com">
+      </div>
+    </div>
+
+    <div id="fieldsText" class="type-fields" style="display:none;">
+      <div class="field-group">
+        <label for="textInput">Text content</label>
+        <textarea id="textInput" placeholder="Any text you want to encode..."></textarea>
+      </div>
+    </div>
+
+    <div id="fieldsWifi" class="type-fields" style="display:none;">
+      <div class="field-group">
+        <label for="wifiSsid">Network name (SSID)</label>
+        <input type="text" id="wifiSsid" placeholder="MyHomeWiFi">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="wifiSecurity">Security type</label>
+          <select id="wifiSecurity">
+            <option value="WPA">WPA / WPA2</option>
+            <option value="SAE">WPA3</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">No password (open)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="wifiPassword">Password</label>
+          <input type="text" id="wifiPassword" placeholder="Network password">
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="wifiHidden">
+        <label for="wifiHidden">This network is hidden (doesn't broadcast its name)</label>
+      </div>
+    </div>
+
+    <div id="fieldsVcard" class="type-fields" style="display:none;">
+      <div class="field-row">
+        <div class="field-group">
+          <label for="vFirst">First name</label>
+          <input type="text" id="vFirst" placeholder="Jane">
+        </div>
+        <div class="field-group">
+          <label for="vLast">Last name</label>
+          <input type="text" id="vLast" placeholder="Doe">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="vOrg">Company (optional)</label>
+        <input type="text" id="vOrg" placeholder="Acme Inc.">
+      </div>
+      <div class="field-group">
+        <label for="vTitle">Job title (optional)</label>
+        <input type="text" id="vTitle" placeholder="Product Designer">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="vPhone">Phone</label>
+          <input type="text" id="vPhone" placeholder="+1 555 123 4567">
+        </div>
+        <div class="field-group">
+          <label for="vEmail">Email</label>
+          <input type="text" id="vEmail" placeholder="jane@example.com">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="vUrl">Website (optional)</label>
+        <input type="text" id="vUrl" placeholder="https://example.com">
+      </div>
+    </div>
+
+    <div id="fieldsEmail" class="type-fields" style="display:none;">
+      <div class="field-group">
+        <label for="eAddress">Email address</label>
+        <input type="text" id="eAddress" placeholder="someone@example.com">
+      </div>
+      <div class="field-group">
+        <label for="eSubject">Subject (optional)</label>
+        <input type="text" id="eSubject" placeholder="Quick question">
+      </div>
+      <div class="field-group">
+        <label for="eBody">Body (optional)</label>
+        <textarea id="eBody" placeholder="Pre-filled message text..."></textarea>
+      </div>
+    </div>
+
+    <div id="fieldsPhone" class="type-fields" style="display:none;">
+      <div class="field-group">
+        <label for="pNumber">Phone number</label>
+        <input type="text" id="pNumber" placeholder="+1 555 123 4567">
+        <div class="field-hint">Include country code for best compatibility, e.g. +1 for the US.</div>
+      </div>
+    </div>
+
+    <div class="style-section">
+      <h3>Style</h3>
+      <div class="color-row">
+        <div class="color-field">
+          <input type="color" id="fgColor" value="#121417">
+          <label for="fgColor">Code color</label>
+        </div>
+        <div class="color-field">
+          <input type="color" id="bgColor" value="#ffffff">
+          <label for="bgColor">Background</label>
+        </div>
+      </div>
+      <h3>Error correction</h3>
+      <div class="ec-row" id="ecRow">
+        <div class="ec-tab" data-ec="L">L (7%)</div>
+        <div class="ec-tab" data-ec="M">M (15%)</div>
+        <div class="ec-tab active" data-ec="Q">Q (25%)</div>
+        <div class="ec-tab" data-ec="H">H (30%)</div>
+      </div>
+      <div class="field-hint">Higher levels stay scannable even if the code gets partly damaged or has a logo on it, at the cost of a denser pattern.</div>
+    </div>
+
+    <div class="error-panel" id="errorPanel"></div>
+  </div>
+
+  <div class="preview-card">
+    <div class="preview-canvas-wrap" id="previewWrap">
+      <span class="preview-empty">Your QR code will appear here</span>
+    </div>
+    <div class="size-row">
+      <label for="exportSize">Export resolution</label>
+      <select id="exportSize">
+        <option value="512">512 × 512 px (web)</option>
+        <option value="1024" selected>1024 × 1024 px (recommended)</option>
+        <option value="2048">2048 × 2048 px (print)</option>
+      </select>
+    </div>
+    <div class="download-row">
+      <button class="dl-btn" id="downloadPngBtn" disabled>⬇ PNG</button>
+      <button class="dl-btn secondary" id="downloadSvgBtn" disabled>⬇ SVG</button>
+    </div>
+  </div>
+</div>
+
+<div class="ad-slot"><div class="ad-slot-inner">Advertisement</div></div>
+
+<div class="info-section">
+  <h2>How this generator works</h2>
+  <p>Whatever you type is converted into a QR code directly in your browser using a JavaScript library, with no part of the process sent to a server. The result is a static QR code — your data is encoded permanently into the pattern itself, so the code will keep working for as long as the destination (a website, a WiFi network, a contact's details) remains valid, with no dependency on this site staying online.</p>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq-item">
+    <div class="q">Will this QR code ever expire?</div>
+    <p>No. This is a static QR code, meaning your data is encoded directly into the pattern itself. It will keep working indefinitely, with no dependency on this website staying online.</p>
+  </div>
+  <div class="faq-item">
+    <div class="q">Can I change where the QR code points after printing it?</div>
+    <p>No, not with a static code. If you need to change the destination later, you would need to generate and print a new code. This tradeoff is what allows static codes to be free and permanent.</p>
+  </div>
+  <div class="faq-item">
+    <div class="q">Which error correction level should I use?</div>
+    <p>Q (25%) is a solid default for most everyday uses. Use H (30%) if you plan to add a logo overlay or print the code somewhere it might get scuffed or partially obscured. Use L (7%) only for short data in a clean digital context, since it produces a slightly less dense pattern.</p>
+  </div>
+</div>
+
+<footer>
+  <a href="/about/">About</a>
+  <a href="/contact/">Contact</a>
+  <a href="/privacy/">Privacy Policy</a>
+  <div style="margin-top:14px;">© <span id="yearNow"></span> PixelPath</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+let currentType = 'url';
+let currentEC = 'Q';
+let lastQrMatrix = null;
+let lastModuleCount = 0;
+
+const errorPanel = document.getElementById('errorPanel');
+function showError(msg) { errorPanel.style.display = 'block'; errorPanel.textContent = msg; }
+function hideError() { errorPanel.style.display = 'none'; }
+
+document.querySelectorAll('.type-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentType = tab.dataset.type;
+    document.querySelectorAll('.type-fields').forEach(f => f.style.display = 'none');
+    const map = { url: 'fieldsUrl', text: 'fieldsText', wifi: 'fieldsWifi', vcard: 'fieldsVcard', email: 'fieldsEmail', phone: 'fieldsPhone' };
+    document.getElementById(map[currentType]).style.display = 'block';
+    generateQR();
+  });
+});
+
+document.querySelectorAll('.ec-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ec-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentEC = tab.dataset.ec;
+    generateQR();
+  });
+});
+
+function escapeWifiValue(str) {
+  return str.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/"/g, '\\"').replace(/:/g, '\\:');
+}
+
+function buildPayload() {
+  switch (currentType) {
+    case 'url': {
+      let url = document.getElementById('urlInput').value.trim();
+      if (!url) return null;
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+      return url;
+    }
+    case 'text': {
+      const t = document.getElementById('textInput').value;
+      return t.trim() ? t : null;
+    }
+    case 'wifi': {
+      const ssid = document.getElementById('wifiSsid').value.trim();
+      if (!ssid) return null;
+      const security = document.getElementById('wifiSecurity').value;
+      const password = document.getElementById('wifiPassword').value;
+      const hidden = document.getElementById('wifiHidden').checked;
+      let str = `WIFI:T:${security};S:${escapeWifiValue(ssid)};`;
+      if (security !== 'nopass' && password) {
+        str += `P:${escapeWifiValue(password)};`;
+      }
+      if (hidden) str += 'H:true;';
+      str += ';';
+      return str;
+    }
+    case 'vcard': {
+      const first = document.getElementById('vFirst').value.trim();
+      const last = document.getElementById('vLast').value.trim();
+      if (!first && !last) return null;
+      const org = document.getElementById('vOrg').value.trim();
+      const title = document.getElementById('vTitle').value.trim();
+      const phone = document.getElementById('vPhone').value.trim();
+      const email = document.getElementById('vEmail').value.trim();
+      const url = document.getElementById('vUrl').value.trim();
+
+      let lines = ['BEGIN:VCARD', 'VERSION:3.0'];
+      lines.push(`N:${last};${first}`);
+      lines.push(`FN:${[first, last].filter(Boolean).join(' ')}`);
+      if (org) lines.push(`ORG:${org}`);
+      if (title) lines.push(`TITLE:${title}`);
+      if (phone) lines.push(`TEL;TYPE=CELL,VOICE:${phone}`);
+      if (email) lines.push(`EMAIL;TYPE=INTERNET:${email}`);
+      if (url) lines.push(`URL:${url}`);
+      lines.push('END:VCARD');
+      return lines.join('\n');
+    }
+    case 'email': {
+      const addr = document.getElementById('eAddress').value.trim();
+      if (!addr) return null;
+      const subject = document.getElementById('eSubject').value;
+      const body = document.getElementById('eBody').value;
+      let str = `mailto:${addr}`;
+      const params = [];
+      if (subject) params.push('subject=' + encodeURIComponent(subject));
+      if (body) params.push('body=' + encodeURIComponent(body));
+      if (params.length) str += '?' + params.join('&');
+      return str;
+    }
+    case 'phone': {
+      const num = document.getElementById('pNumber').value.trim();
+      if (!num) return null;
+      return 'tel:' + num.replace(/[^\d+]/g, '');
+    }
+  }
+  return null;
+}
+
+function ecLevelToByteLimit(ec) {
+  // rough type-40 byte capacity ceiling per EC level, used only to pick a safe typeNumber search start
+  return { L: 2953, M: 2331, Q: 1663, H: 1273 }[ec];
+}
+
+function generateQR() {
+  hideError();
+  const payload = buildPayload();
+  const previewWrap = document.getElementById('previewWrap');
+  const downloadPngBtn = document.getElementById('downloadPngBtn');
+  const downloadSvgBtn = document.getElementById('downloadSvgBtn');
+
+  if (!payload) {
+    previewWrap.innerHTML = '<span class="preview-empty">Fill in the fields to generate your QR code</span>';
+    downloadPngBtn.disabled = true;
+    downloadSvgBtn.disabled = true;
+    lastQrMatrix = null;
+    return;
+  }
+
+  try {
+    const maxBytes = ecLevelToByteLimit(currentEC);
+    const payloadBytes = new TextEncoder().encode(payload).length;
+    if (payloadBytes > maxBytes) {
+      throw new Error(`This content is too long to encode at error correction level ${currentEC}. Try a lower error correction level or shorter content.`);
+    }
+
+    const qr = qrcode(0, currentEC);
+    qr.addData(payload);
+    qr.make();
+
+    const moduleCount = qr.getModuleCount();
+    lastModuleCount = moduleCount;
+    const matrix = [];
+    for (let r = 0; r < moduleCount; r++) {
+      const row = [];
+      for (let c = 0; c < moduleCount; c++) {
+        row.push(qr.isDark(r, c));
+      }
+      matrix.push(row);
+    }
+    lastQrMatrix = matrix;
+
+    renderToCanvas(matrix, 320);
+    downloadPngBtn.disabled = false;
+    downloadSvgBtn.disabled = false;
+  } catch (err) {
+    showError(err.message || 'Could not generate a QR code from this input.');
+    previewWrap.innerHTML = '<span class="preview-empty">Could not generate code</span>';
+    downloadPngBtn.disabled = true;
+    downloadSvgBtn.disabled = true;
+    lastQrMatrix = null;
+  }
+}
+
+function renderToCanvas(matrix, size) {
+  const previewWrap = document.getElementById('previewWrap');
+  previewWrap.innerHTML = '<canvas id="qrCanvas"></canvas>';
+  const canvas = document.getElementById('qrCanvas');
+  drawQrToCanvas(canvas, matrix, size);
+}
+
+function drawQrToCanvas(canvas, matrix, size) {
+  const moduleCount = matrix.length;
+  const quietZoneModules = 4;
+  const totalModules = moduleCount + quietZoneModules * 2;
+  const moduleSize = size / totalModules;
+
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const fg = document.getElementById('fgColor').value;
+  const bg = document.getElementById('bgColor').value;
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, size, size);
+
+  ctx.fillStyle = fg;
+  for (let r = 0; r < moduleCount; r++) {
+    for (let c = 0; c < moduleCount; c++) {
+      if (matrix[r][c]) {
+        const x = (c + quietZoneModules) * moduleSize;
+        const y = (r + quietZoneModules) * moduleSize;
+        ctx.fillRect(x, y, Math.ceil(moduleSize), Math.ceil(moduleSize));
+      }
+    }
+  }
+}
+
+function buildSvgString(matrix, size) {
+  const moduleCount = matrix.length;
+  const quietZoneModules = 4;
+  const totalModules = moduleCount + quietZoneModules * 2;
+  const moduleSize = size / totalModules;
+  const fg = document.getElementById('fgColor').value;
+  const bg = document.getElementById('bgColor').value;
+
+  let rects = '';
+  for (let r = 0; r < moduleCount; r++) {
+    for (let c = 0; c < moduleCount; c++) {
+      if (matrix[r][c]) {
+        const x = (c + quietZoneModules) * moduleSize;
+        const y = (r + quietZoneModules) * moduleSize;
+        rects += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${moduleSize.toFixed(2)}" height="${moduleSize.toFixed(2)}" fill="${fg}"/>`;
+      }
+    }
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><rect width="${size}" height="${size}" fill="${bg}"/>${rects}</svg>`;
+}
+
+document.getElementById('downloadPngBtn').addEventListener('click', () => {
+  if (!lastQrMatrix) return;
+  const exportSize = parseInt(document.getElementById('exportSize').value, 10);
+  const exportCanvas = document.createElement('canvas');
+  drawQrToCanvas(exportCanvas, lastQrMatrix, exportSize);
+  exportCanvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'qrcode.png';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, 'image/png');
+});
+
+document.getElementById('downloadSvgBtn').addEventListener('click', () => {
+  if (!lastQrMatrix) return;
+  const exportSize = parseInt(document.getElementById('exportSize').value, 10);
+  const svgStr = buildSvgString(lastQrMatrix, exportSize);
+  const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'qrcode.svg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Live regeneration on any input change
+document.querySelectorAll('input, textarea, select').forEach(el => {
+  el.addEventListener('input', generateQR);
+  el.addEventListener('change', generateQR);
+});
+
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

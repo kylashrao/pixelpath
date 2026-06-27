@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPath — Free QR Code Generator, No Signup, No Expiry</title>
+<meta name="description" content="Create QR codes for URLs, WiFi, contact cards, and plain text — free, instant, and entirely in your browser. Your codes are static, so they never expire and never break.">
+<link rel="canonical" href="https://pixelpath.app/">
+<meta property="og:title" content="PixelPath — Free QR Code Generator">
+<meta property="og:description" content="Create QR codes that never expire. Free, instant, no signup, no watermark.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2212%22 y=%2212%22 width=%2228%22 height=%2228%22 fill=%22%23FF6B5C%22/><rect x=%2260%22 y=%2212%22 width=%2228%22 height=%2228%22 fill=%22%232DD4BF%22/><rect x=%2212%22 y=%2260%22 width=%2228%22 height=%2228%22 fill=%22%232DD4BF%22/><rect x=%2260%22 y=%2260%22 width=%2228%22 height=%2228%22 fill=%22%23FF6B5C%22/></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PixelPath",
+  "url": "https://pixelpath.app/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "description": "Free QR code generator that creates static codes entirely in your browser. No signup, no watermark, no expiry.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #121417; --bg-elev: #191C20; --bg-elev-2: #21252A;
+    --accent: #FF6B5C; --accent-dim: #D9564A; --teal: #2DD4BF;
+    --text: #EDEFF1; --text-dim: #8D949C; --border: #2C3137;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+  header { border-bottom: 1px solid var(--border); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: rgba(18,20,23,0.92); backdrop-filter: blur(8px); z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; }
+  .logo-mark { width: 24px; height: 24px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; flex-shrink: 0; }
+  .logo-mark span { border-radius: 2px; }
+  .logo-mark span:nth-child(1), .logo-mark span:nth-child(4) { background: var(--accent); }
+  .logo-mark span:nth-child(2), .logo-mark span:nth-child(3) { background: var(--teal); }
+  nav { display: flex; gap: 26px; }
+  nav a { color: var(--text-dim); font-size: 14px; font-weight: 500; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  @media (max-width: 760px) { nav { display: none; } }
+
+  .hero { padding: 56px 24px 28px; max-width: 1080px; margin: 0 auto; text-align: center; }
+  .eyebrow { font-size: 13px; color: var(--teal); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 16px; display: inline-flex; align-items: center; gap: 8px; }
+  .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 5vw, 50px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+  h1 .accent { color: var(--accent); }
+  .hero-sub { color: var(--text-dim); font-size: 17px; max-width: 580px; margin: 0 auto 28px; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #1A1110; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .hero-cta:hover { background: #FF8678; text-decoration: none; }
+
+  .types-strip { max-width: 1080px; margin: 40px auto 0; padding: 0 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .type-chip { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 20px; padding: 8px 16px; font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+
+  .ad-slot { max-width: 1080px; margin: 48px auto 48px; padding: 0 24px; }
+  .ad-slot-inner { border: 1px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; color: var(--text-dim); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .trust-bar { max-width: 1080px; margin: 0 auto 64px; padding: 0 24px; }
+  .trust-grid { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 16px; padding: 28px 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 760px) { .trust-grid { grid-template-columns: 1fr; gap: 20px; } }
+  .trust-item { display: flex; gap: 14px; align-items: flex-start; }
+  .trust-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .trust-item h4 { font-size: 15px; margin-bottom: 4px; color: var(--text); }
+  .trust-item p { font-size: 13px; color: var(--text-dim); }
+
+  .info-section { max-width: 760px; margin: 0 auto 72px; padding: 0 24px; color: var(--text-dim); font-size: 15px; }
+  .info-section h2 { font-family: 'Space Grotesk', sans-serif; color: var(--text); font-size: 22px; margin-bottom: 14px; margin-top: 36px; }
+  .info-section h2:first-child { margin-top: 0; }
+  .info-section p { margin-bottom: 14px; }
+
+  footer { border-top: 1px solid var(--border); padding: 40px 24px 32px; }
+  .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-dim); margin-bottom: 12px; }
+  .footer-col a { display: block; color: var(--text-dim); font-size: 14px; margin-bottom: 8px; }
+  .footer-col a:hover { color: var(--text); text-decoration: none; }
+  .footer-bottom { max-width: 1080px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="logo-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>PixelPath</span></div>
+  <nav>
+    <a href="/generator/">Generator</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Static codes — never expire, never break</span>
+  <h1>QR codes that just <span class="accent">work. Forever.</span></h1>
+  <p class="hero-sub">Create a QR code for a link, WiFi password, contact card, or plain text — instantly, in your browser. No account, no watermark, and no risk of it breaking later because a subscription lapsed.</p>
+  <a class="hero-cta" href="/generator/">Create a QR code →</a>
+</section>
+
+<div class="types-strip">
+  <span class="type-chip">🔗 Website URL</span>
+  <span class="type-chip">📶 WiFi network</span>
+  <span class="type-chip">👤 Contact card</span>
+  <span class="type-chip">✉️ Email</span>
+  <span class="type-chip">💬 Plain text</span>
+  <span class="type-chip">📱 Phone number</span>
+</div>
+
+<div class="ad-slot"><div class="ad-slot-inner">Advertisement</div></div>
+
+<div class="trust-bar">
+  <div class="trust-grid">
+    <div class="trust-item">
+      <span class="trust-icon">♾️</span>
+      <div>
+        <h4>Never expires</h4>
+        <p>These are static QR codes — the data is encoded directly in the pattern. There's no subscription to lapse and no redirect server that can go offline.</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🔒</span>
+      <div>
+        <h4>Nothing is tracked</h4>
+        <p>Your code is generated entirely in your browser. We don't log what you encode, and we can't, since it never reaches a server.</p>
+      </div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-icon">🆓</span>
+      <div>
+        <h4>No signup, no watermark</h4>
+        <p>Generate as many codes as you want, in full resolution, with no account and no logo forced onto your download.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-section">
+  <h2>Static vs. dynamic QR codes — which do you need?</h2>
+  <p>Most QR code platforms push "dynamic" codes: instead of encoding your destination directly, the code points to a short redirect link on their server, which then forwards the scanner to your actual content. This lets them track scans and lets you change the destination later — but it also means the code stops working the moment that company's service goes down, gets discontinued, or your subscription lapses.</p>
+  <p>PixelPath creates static codes instead: your URL, text, or contact details are encoded directly into the QR pattern itself. Once you download it, it belongs entirely to you. There's no dependency on PixelPath remaining online, no recurring cost, and no expiry date. The tradeoff is that a static code's destination can't be changed after printing — but for menus, business cards, WiFi passwords, and most everyday uses, that's exactly what you want anyway.</p>
+
+  <h2>What can you encode?</h2>
+  <p>PixelPath supports the most common real-world QR use cases: website links, WiFi network credentials (so guests can join your network by scanning instead of typing a password), contact cards that save directly to a phone's address book, email addresses, phone numbers, and plain text.</p>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Tool</h4>
+      <a href="/generator/">QR Code Generator</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="yearNow"></span> PixelPath. Your codes belong to you, forever.</span>
+    <span>Built for permanence, not ads in your face.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yearNow').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
