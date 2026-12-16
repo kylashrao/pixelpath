@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pixelpath-pink.vercel.app/sitemap.xml

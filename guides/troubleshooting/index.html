@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scan troubleshooting and FAQ | PixelPath</title>
+    <meta
+      name="description"
+      content="Identify whether the camera, the printed pattern or the destination is causing a failed scan.">
+    <link
+      rel="canonical"
+      href="https://pixelpath-pink.vercel.app/guides/troubleshooting/">
+    <meta
+      property="og:title"
+      content="Scan troubleshooting and FAQ | PixelPath">
+    <meta
+      property="og:description"
+      content="Identify whether the camera, the printed pattern or the destination is causing a failed scan.">
+    <meta
+      property="og:url"
+      content="https://pixelpath-pink.vercel.app/guides/troubleshooting/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://pixelpath-pink.vercel.app/assets/share.png">
+    <meta property="og:image:alt" content="PixelPath QR generator and a sample code for the guides">
+    <meta property="og:site_name" content="PixelPath">
+    <meta name="google-adsense-account" content="ca-pub-2824959172169836">
+    <link rel="icon" href="/assets/icon.svg">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" width="24" height="24" alt="">
+        PixelPath
+      </a>
+      <nav>
+        <a href="/generator/">Generator</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <a class="kicker" href="/guides/">← All guides / 04</a>
+        <h1>Scan troubleshooting and FAQ</h1>
+        <p>
+          Open the original export on a second screen and scan it with the same
+          phone you used on the print. This separates problems in the original
+          file from changes introduced during printing.
+        </p>
+        <h2>What does the camera do?</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Next check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>No prompt anywhere</td>
+              <td>
+                Try a known working QR. Clean the lens, enable QR recognition
+                and step back until the entire border fits. Try a black-on-white
+                export.
+              </td>
+            </tr>
+            <tr>
+              <td>Screen works, print fails</td>
+              <td>
+                Compare the edges for trimming. Check for stretched squares, ink
+                bleed and glare. Print a larger matte proof from SVG.
+              </td>
+            </tr>
+            <tr>
+              <td>Only works close up</td>
+              <td>
+                Shorten the content. Repeat the
+                <a href="/guides/printing/">distance test</a>
+                with larger squares.
+              </td>
+            </tr>
+            <tr>
+              <td>Prompt appears, page fails</td>
+              <td>
+                Compare the preview address with the intended URL. Check
+                spelling, redirects, access permissions and connectivity in a
+                signed-out browser.
+              </td>
+            </tr>
+            <tr>
+              <td>Text appears instead of an action</td>
+              <td>
+                Check the selected type. A reader may decode the content without
+                supporting Wi-Fi setup or contact import. Try the phone’s
+                built-in scanner.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Frequently asked questions</h2>
+        <h3>Can I edit a printed code?</h3>
+        <p>
+          The pattern stays fixed. Update the page at the encoded URL if you
+          control it. A wrong phone number or changed Wi-Fi password requires a
+          replacement.
+        </p>
+        <h3>Why is download disabled?</h3>
+        <p>
+          Enter the required details for the active type. If a long message
+          exceeds capacity, remove optional fields or try a lower
+          <a href="/guides/reliability/">correction level</a>
+          . Check the preview again.
+        </p>
+        <h3>Can a scan work offline?</h3>
+        <p>
+          Plain text can be read without internet access. Opening a remote
+          website needs connectivity. Test the actual action, including any
+          sign-in step.
+        </p>
+        <h3>Can I see how many people scanned?</h3>
+        <p>
+          PixelPath has no scan counter. Website visits may include people who
+          typed the address or followed a shared link, and a scan without a
+          visit will not appear there.
+        </p>
+        <p>
+          <a href="/guides/reliability/">
+            Next guide · Error correction and scan reliability →
+          </a>
+        </p>
+        <a class="cta" href="/generator/">Try the generator →</a>
+      </article>
+    </main>
+    <footer>
+      <a href="/">PixelPath</a>
+      <a href="/generator/">Generator</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms &amp; Disclaimer</a>
+    </footer>
+  </body>
+</html>

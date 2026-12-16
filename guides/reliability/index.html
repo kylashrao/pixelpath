@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Error correction and scan reliability | PixelPath</title>
+    <meta
+      name="description"
+      content="Compare L, M, Q and H. Protect the quiet zone and choose colors that survive printing.">
+    <link
+      rel="canonical"
+      href="https://pixelpath-pink.vercel.app/guides/reliability/">
+    <meta
+      property="og:title"
+      content="Error correction and scan reliability | PixelPath">
+    <meta
+      property="og:description"
+      content="Compare L, M, Q and H. Protect the quiet zone and choose colors that survive printing.">
+    <meta
+      property="og:url"
+      content="https://pixelpath-pink.vercel.app/guides/reliability/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://pixelpath-pink.vercel.app/assets/share.png">
+    <meta property="og:image:alt" content="PixelPath QR generator and a sample code for the guides">
+    <meta property="og:site_name" content="PixelPath">
+    <meta name="google-adsense-account" content="ca-pub-2824959172169836">
+    <link rel="icon" href="/assets/icon.svg">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" width="24" height="24" alt="">
+        PixelPath
+      </a>
+      <nav>
+        <a href="/generator/">Generator</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <a class="kicker" href="/guides/">← All guides / 01</a>
+        <h1>Error correction and scan reliability</h1>
+        <p>
+          A QR code stores extra information so a reader can reconstruct some
+          damaged data. At a fixed print size, adding more recovery information
+          can shrink each square, or module. A camera still has to distinguish
+          those squares.
+        </p>
+        <h2>Choose a starting level</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Recovery</th>
+              <th>Try it for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>L</td>
+              <td>~7%</td>
+              <td>A clean screen with limited space.</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>~15%</td>
+              <td>An indoor poster or a protected insert.</td>
+            </tr>
+            <tr>
+              <td>Q</td>
+              <td>~25%</td>
+              <td>
+                A table card handled throughout the day. This is the generator
+                default.
+              </td>
+            </tr>
+            <tr>
+              <td>H</td>
+              <td>~30%</td>
+              <td>A label exposed to wear, with room to print larger.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          These approximate percentages describe recoverable codewords. They do
+          not tell you how much surface you can cover. A small sticker on a
+          large corner finder pattern can stop the camera locating the code
+          before recovery starts. See
+          <a href="https://www.qrcode.com/en/about/error_correction.html">
+            DENSO WAVE’s error correction explanation
+          </a>
+          .
+        </p>
+        <h2>Give the camera a clear edge</h2>
+        <ul>
+          <li>
+            Leave four blank modules on each side. PixelPath includes this quiet
+            zone in both exports. Keep borders, captions and photos outside it.
+          </li>
+          <li>
+            Use dark ink on a solid light background. Check a grayscale proof.
+            Two brand colors that look distinct can become the same shade of
+            gray.
+          </li>
+          <li>
+            Keep all three corner markers square and unobstructed. Put a logo
+            beside the code.
+          </li>
+        </ul>
+        <h2>Compare two proofs</h2>
+        <p>
+          Print M and Q at identical widths with the same URL. Try each from the
+          intended distance under the dimmest expected lighting. If only M
+          works, shorten the link or increase the
+          <a href="/guides/printing/">print width</a>
+          before relying on Q for wear resistance.
+        </p>
+        <p>
+          <a href="/guides/use-cases/">
+            Next guide · What to put in a QR code →
+          </a>
+        </p>
+        <a class="cta" href="/generator/">Try the generator →</a>
+      </article>
+    </main>
+    <footer>
+      <a href="/">PixelPath</a>
+      <a href="/generator/">Generator</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms &amp; Disclaimer</a>
+    </footer>
+  </body>
+</html>

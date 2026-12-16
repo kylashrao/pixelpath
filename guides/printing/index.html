@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Print size, resolution and file types | PixelPath</title>
+    <meta
+      name="description"
+      content="Estimate scan distance, work through a print proof and choose between PNG and SVG.">
+    <link
+      rel="canonical"
+      href="https://pixelpath-pink.vercel.app/guides/printing/">
+    <meta
+      property="og:title"
+      content="Print size, resolution and file types | PixelPath">
+    <meta
+      property="og:description"
+      content="Estimate scan distance, work through a print proof and choose between PNG and SVG.">
+    <meta
+      property="og:url"
+      content="https://pixelpath-pink.vercel.app/guides/printing/">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://pixelpath-pink.vercel.app/assets/share.png">
+    <meta property="og:image:alt" content="PixelPath QR generator and a sample code for the guides">
+    <meta property="og:site_name" content="PixelPath">
+    <meta name="google-adsense-account" content="ca-pub-2824959172169836">
+    <link rel="icon" href="/assets/icon.svg">
+    <link rel="stylesheet" href="/assets/site.css">
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="/">
+        <img src="/assets/icon.svg" width="24" height="24" alt="">
+        PixelPath
+      </a>
+      <nav>
+        <a href="/generator/">Generator</a>
+        <a href="/guides/">Guides</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <a class="kicker" href="/guides/">← All guides / 03</a>
+        <h1>Print size, resolution and file types</h1>
+        <p>
+          Start with the farthest comfortable scanning position. A useful first
+          mock-up uses a total width around one tenth of that distance. This is
+          a trial size. There is no universal minimum across cameras, data
+          lengths and lighting conditions.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Placement</th>
+              <th>Distance</th>
+              <th>Trial width</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Table card</td>
+              <td>30 cm</td>
+              <td>3 cm</td>
+            </tr>
+            <tr>
+              <td>Counter</td>
+              <td>80 cm</td>
+              <td>8 cm</td>
+            </tr>
+            <tr>
+              <td>Wall</td>
+              <td>2 m</td>
+              <td>20 cm</td>
+            </tr>
+          </tbody>
+        </table>
+        <h2>Check the smallest square</h2>
+        <p>
+          Suppose your pattern has 29 modules across. Add four blank modules on
+          each side for 37 across the exported square. At 37 mm wide, each
+          module measures 1 mm. A 49-module pattern in that same space leaves
+          only 37 ÷ 57, or about 0.65 mm per module. Shortening a long link can
+          help more than increasing resolution.
+        </p>
+        <h2>SVG or PNG?</h2>
+        <p>
+          <strong>SVG</strong>
+          keeps the grid as shapes. Use it for scalable layouts and confirm the
+          final PDF preserves sharp edges. Lock the aspect ratio and include the
+          full
+          <a href="/guides/reliability/">quiet zone</a>
+          .
+        </p>
+        <p>
+          <strong>PNG</strong>
+          works in image uploads, slides and many office tools. Multiply width
+          in inches by the required pixels per inch. At 8 cm and 300 ppi, you
+          need at least 8 ÷ 2.54 × 300 ≈ 945 pixels. Choose 1024 px. Check that
+          your layout software leaves the resolution intact.
+        </p>
+        <h2>Find a working minimum</h2>
+        <ol>
+          <li>
+            Print the trial size and one larger version at actual scale on the
+            final stock. Disable fit-to-page.
+          </li>
+          <li>
+            Mount them at the expected height, including any laminate or glass.
+            Try two phones from the side and straight on.
+          </li>
+          <li>
+            Choose a size that reads repeatedly without zooming. Leave extra
+            room for poorer light and verify the destination before approving
+            the run.
+          </li>
+        </ol>
+        <p>
+          <a href="/guides/troubleshooting/">
+            Next guide · Scan troubleshooting and FAQ →
+          </a>
+        </p>
+        <a class="cta" href="/generator/">Try the generator →</a>
+      </article>
+    </main>
+    <footer>
+      <a href="/">PixelPath</a>
+      <a href="/generator/">Generator</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms &amp; Disclaimer</a>
+    </footer>
+  </body>
+</html>

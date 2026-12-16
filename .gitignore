@@ -1,0 +1,12 @@
+.DS_Store
+.vercel/
+.playwright-mcp/
+node_modules/
+dist/
+build/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env*
